@@ -53,3 +53,9 @@ NFC 服务验证：添加页前台 flags=143、mEnableReader=true、mTechMask=15
 实机观察开始后本应用服务只注册 category=other 的私有测试 AID；默认支付服务仍为 Google Pay。自动化生命周期脚本在处理异步注销时序后通过手动停止、重复开始、后台注销、返回不自动开始。早期锁屏中断和立即查询产生的未稳定状态没有被计为成功。用户无第二台自有读卡设备，射频通信仍待验。
 
 两分钟期限后检查测试服务已注销；当时手机已自动锁屏，因此不把它单独作为前台定时器作用的证明，精确期限由 APDU 许可单元测试覆盖。最终支付组件、钱包角色、NFC/Secure NFC/Observe Mode 与基线一致。测试包已卸载，原卡包保留。交付新增 deliverables/PixelCard-0.2.0-debug.apk；原 0.1.0 留存。
+
+## 校园卡模拟后续 · 只读准备
+
+用户要求继续开发校园卡模拟。只读审查实际 Android 17 NFC 框架，发现 emulateNfcTechnologyATag / nfcid1 候选；实际服务要求 WRITE_SECURE_SETTINGS，会改变控制器参数，不属于普通 HCE。没有授予权限或调用接口。读取到的 AOSP main OEM 类为 SystemApi，当前公共 SDK/文档契约及完整恢复未证实；API 37 下载包本次未找到，未伪装验证完成。
+
+新增 CAMPUS_EMULATION_RESEARCH.md 与 UID_EXPERIMENT_PLAN.md，明确限定初始诊断权限申请，不授权控制器写入，并记录撤销和恢复条件。现有代码未变，构建/Lint 12 秒通过，主要检查使用缓存；未发布假校园卡模拟 APK。下一步依最初要求等待用户明确批准第三阶段特权诊断。

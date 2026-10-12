@@ -9,3 +9,4 @@ diagnostics/private/
 .tmp/
 build-*.log
 emulator-setup.log
+sdk37-research.log
