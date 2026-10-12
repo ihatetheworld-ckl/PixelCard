@@ -57,7 +57,7 @@ class MainActivity : ComponentActivity() {
     @Volatile private var diagnosticEpoch = 0L
     private val activeDiagnostic = java.util.concurrent.atomic.AtomicReference<ClassicReadConnection?>(null)
     private var diagnosticTimeout: Job? = null
-    private data class PendingRead(val uid: String, val block: Int, val key: ByteArray, val keyB: Boolean, val epoch: Long)
+    private data class PendingRead(val uid: String, val block: Int, val key: ByteArray, val keyB: Boolean, val epoch: Long, val candidates: Boolean = false)
     private var pendingRead: PendingRead? = null
     private var hceTimeout: Job? = null
     private val hceComponent get() = ComponentName(this, TestApduService::class.java)
@@ -129,8 +129,10 @@ class MainActivity : ComponentActivity() {
                                     label = { Text("12 位十六进制已知密钥") }, visualTransformation = PasswordVisualTransformation(),
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth()) }
                                 item { Row { Switch(checked = diagnosticKeyB, onCheckedChange = { diagnosticKeyB = it }, enabled = !diagnosticWaiting); Text(if (diagnosticKeyB) "使用 Key B" else "使用 Key A", Modifier.padding(12.dp)) } }
-                                item { Row { Checkbox(checked = diagnosticAuthorized, onCheckedChange = { diagnosticAuthorized = it }, enabled = !diagnosticWaiting); Text("我持有此卡，并有权使用该密钥读取所选数据块", Modifier.weight(1f)) } }
+                                item { Row { Checkbox(checked = diagnosticAuthorized, onCheckedChange = { diagnosticAuthorized = it }, enabled = !diagnosticWaiting); Text("我持有此卡，并获准对所选范围进行读取或密钥诊断", Modifier.weight(1f)) } }
                                 item { Button(onClick = { if (diagnosticWaiting) clearDiagnostic() else armDiagnostic() }, enabled = diagnosticWaiting || (selected != null && diagnosticAuthorized && !busy)) { Text(if (diagnosticWaiting) "取消本次读取" else "开始一次读取，随后贴卡") } }
+                                item { Panel("10 个公开候选 · 仅 Key A", "来源：NXP 与 Proxmark3 公开默认值/测试模式。只认证所选块对应的一个扇区，不读取数据，不扫描全部扇区。每项一次；找到匹配、断链、取消或测试约 20 秒即停止。未找到不代表密钥不可恢复。")
+                                    OutlinedButton(onClick = { armDiagnostic(candidates = true) }, enabled = !diagnosticWaiting && selected != null && diagnosticAuthorized && !diagnosticKeyB && !busy) { Text("测试 10 个公开候选，随后贴卡") } }
                                 if (diagnosticResult.isNotEmpty()) item { Panel("本次诊断", diagnosticResult) }
                             }
                             "模拟实验室" -> {
@@ -181,17 +183,18 @@ class MainActivity : ComponentActivity() {
             finally { busy = false }
         }
     }
-    private fun armDiagnostic() {
+    private fun armDiagnostic(candidates: Boolean = false) {
         var key: ByteArray? = null
         try {
             check(resumed && adapter?.isEnabled == true) { "请先解锁并启用 NFC" }
             val card = selected ?: error("请先选择已保存卡片")
             val block = diagnosticBlock.toIntOrNull() ?: error("数据块编号无效")
-            val parsed = ClassicReadPolicy.parseKey(diagnosticKey); key = parsed
+            val parsed = if (candidates) ByteArray(6) else ClassicReadPolicy.parseKey(diagnosticKey); key = parsed
             ClassicReadPolicy.validate(block, parsed, diagnosticAuthorized)
             diagnosticEpoch++
-            synchronized(diagnosticLock) { pendingRead?.key?.fill(0); pendingRead = PendingRead(card.uid, block, parsed, diagnosticKeyB, diagnosticEpoch) }
+            synchronized(diagnosticLock) { pendingRead?.key?.fill(0); pendingRead = PendingRead(card.uid, block, parsed, if (candidates) false else diagnosticKeyB, diagnosticEpoch, candidates) }
             key = null; diagnosticKey = ""; diagnosticWaiting = true; diagnosticResult = "请贴上所选实体卡；等待读取。"; message = ""
+            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             diagnosticTimeout?.cancel()
             diagnosticTimeout = lifecycleScope.launch { delay(120_000); clearDiagnostic() }
         } catch (e: Exception) { diagnosticKey = ""; message = e.message ?: "无法开始诊断" }
@@ -203,6 +206,7 @@ class MainActivity : ComponentActivity() {
         activeDiagnostic.getAndSet(null)?.let { runCatching { it.close() } }
         diagnosticTimeout?.cancel(); diagnosticTimeout = null
         diagnosticKey = ""; diagnosticResult = ""; diagnosticWaiting = false; diagnosticAuthorized = false
+        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
     private fun startHce() {
         if (!resumed || page != "模拟实验室" || !supportsHce || adapter?.isEnabled != true || getSystemService(KeyguardManager::class.java).isDeviceLocked) {
@@ -243,15 +247,26 @@ class MainActivity : ComponentActivity() {
                     if (request != null) {
                         var connection: ClassicReadConnection? = null
                         try {
-                            val data = NfcReader.readAuthorizedBlock(tag, request.uid, request.block, request.key, request.keyB,
-                                isActive = { diagnosticEpoch == request.epoch }, onConnection = { connection = it; activeDiagnostic.set(it) })
-                            val result = "数据块 ${request.block}：${data.hex()}\n一次授权认证读取成功；未写卡，不证明模拟可用。"
-                            data.fill(0)
-                            runOnUiThread { if (resumed && page == "授权只读诊断" && diagnosticEpoch == request.epoch) { diagnosticResult = result; diagnosticWaiting = false; diagnosticTimeout?.cancel() } }
+                            val result = if (request.candidates) {
+                                val outcome = NfcReader.checkPublicCandidates(tag, request.uid, request.block / 4,
+                                    isActive = { diagnosticEpoch == request.epoch }, onConnection = { connection = it; activeDiagnostic.set(it) },
+                                    progress = { count, total -> runOnUiThread { if (resumed && page == "授权只读诊断" && diagnosticEpoch == request.epoch) diagnosticResult = "已完成 $count/$total 项候选认证 · 扇区 ${request.block / 4} Key A" } })
+                                outcome.matchedIndex?.let { "候选 #${it + 1} 通过认证 · 扇区 ${request.block / 4} Key A\n完成 ${outcome.attempts}/10 项，未读取数据。仅此候选和扇区通过认证，不代表模拟成功。" }
+                                    ?: "10/10 项已完成，所选扇区 Key A 未匹配。未读取数据；未测试 Key B 或其他扇区，未恢复未知密钥。"
+                            } else {
+                                val data = NfcReader.readAuthorizedBlock(tag, request.uid, request.block, request.key, request.keyB,
+                                    isActive = { diagnosticEpoch == request.epoch }, onConnection = { connection = it; activeDiagnostic.set(it) })
+                                "数据块 ${request.block}：${data.hex()}\n一次授权认证读取成功；未写卡，不证明模拟可用。".also { data.fill(0) }
+                            }
+                            runOnUiThread { if (resumed && page == "授权只读诊断" && diagnosticEpoch == request.epoch) { diagnosticResult = result; diagnosticWaiting = false; diagnosticTimeout?.cancel(); window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) } }
                         } catch (e: Exception) {
-                            val failure = if (e is ClassicAuthenticationRejected) "认证被拒绝；本次密钥未通过该扇区认证。没有重试或读取。"
-                                else "读取未完成；可能是卡片不匹配、不支持 Classic 1K、断链或访问被拒绝。不能据此判定密钥错误，没有自动重试。"
-                            runOnUiThread { if (resumed && page == "授权只读诊断" && diagnosticEpoch == request.epoch) { diagnosticResult = failure; diagnosticWaiting = false; diagnosticTimeout?.cancel() } }
+                            val failure = when {
+                                e is CandidateSessionEnded -> "候选测试取消或超时停止；未完成全部候选，不作无匹配结论。"
+                                request.candidates -> "候选测试未完成；可能卡片不匹配、不支持 Classic 1K 或断链。已停止，不能判定全部候选无效。"
+                                e is ClassicAuthenticationRejected -> "认证被拒绝；本次密钥未通过该扇区认证。没有重试或读取。"
+                                else -> "读取未完成；可能是卡片不匹配、不支持 Classic 1K、断链或访问被拒绝。不能据此判定密钥错误，没有自动重试。"
+                            }
+                            runOnUiThread { if (resumed && page == "授权只读诊断" && diagnosticEpoch == request.epoch) { diagnosticResult = failure; diagnosticWaiting = false; diagnosticTimeout?.cancel(); window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) } }
                         } finally { request.key.fill(0); connection?.let { activeDiagnostic.compareAndSet(it, null) } }
                         return@enableReaderMode
                     }

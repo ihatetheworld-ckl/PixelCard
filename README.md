@@ -49,3 +49,5 @@ JDK 17（推荐维护版本）、Android SDK Platform 36、Build Tools 36.0.0；
 用户现已重新要求连接 Pixel 开发，恢复普通安装和只读设备验收；这不扩大此前特权诊断授权至 NFC 配置写入。`RunUidReadOnlyDiagnostics.ps1` 会授予特殊权限，不能因普通设备调试而直接运行。
 
 0.3.0 新增 [合法已知密钥单块只读诊断](AUTHORIZED_READ_DIAGNOSTICS.md)，密钥与结果均不持久化。APK 见 deliverables/PixelCard-0.3.0-debug.apk。完整校园卡复制及模拟尚未实现，不能把数据读取或界面状态当作刷卡成功。
+
+0.4.0 应用户新增授权范围加入 [10 个公开候选认证](PUBLIC_KEY_TESTING.md)，仅对所选卡片一个扇区的 Key A 做有限认证，不读数据块；支持进度、取消、匹配/断链/超时停止。APK：deliverables/PixelCard-0.4.0-debug.apk。没有实现无限穷举或完整校园卡模拟。

@@ -1,0 +1,4 @@
+PixelCard 0.4.0: user reports 10/10 candidates complete, no match.
+Scope: requested block 1, sector 0, Key A only; no block read or write.
+Independent final UI observation: False
+NFC/wallet checks recorded privately; no payment transaction.
