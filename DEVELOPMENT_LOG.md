@@ -51,3 +51,5 @@ NFC 服务验证：添加页前台 flags=143、mEnableReader=true、mTechMask=15
 0.2.0 已升级安装到 Pixel，原卡包保留；真实 Keystore 隔离回归 OK (1 test)。尚未验证 APDU 射频通信，不能宣称 UID / Classic / 校园门禁可用。
 
 实机观察开始后本应用服务只注册 category=other 的私有测试 AID；默认支付服务仍为 Google Pay。自动化生命周期脚本在处理异步注销时序后通过手动停止、重复开始、后台注销、返回不自动开始。早期锁屏中断和立即查询产生的未稳定状态没有被计为成功。用户无第二台自有读卡设备，射频通信仍待验。
+
+两分钟期限后检查测试服务已注销；当时手机已自动锁屏，因此不把它单独作为前台定时器作用的证明，精确期限由 APDU 许可单元测试覆盖。最终支付组件、钱包角色、NFC/Secure NFC/Observe Mode 与基线一致。测试包已卸载，原卡包保留。交付新增 deliverables/PixelCard-0.2.0-debug.apk；原 0.1.0 留存。
