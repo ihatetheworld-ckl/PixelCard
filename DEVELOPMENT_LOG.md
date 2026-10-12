@@ -62,7 +62,7 @@ NFC 服务验证：添加页前台 flags=143、mEnableReader=true、mTechMask=15
 
 ## 获批第三阶段只读诊断
 
-用户批准独立包特权诊断，明确暂不修改 NFC 配置。新增 uidlab 模块（dev.pixelcard.uidlab / 0.1.1-diagnostics）、严格只读反射白名单、4 项安全测试和独立仪器测试。修正界面变量命名编译错误；仅对已批准的特殊权限 Manifest 元素标注 ProtectedPermissions 预期 Lint 例外，无全局错误忽略。最终构建 35 秒成功，Lint 0 错误/5 硬编码文本提示。
+用户批准独立包特权诊断，明确暂不修改 NFC 配置。新增 uidlab 模块（dev.pixelcard.uidlab / 0.1.1-diagnostics）、严格只读反射白名单、4 项安全测试和独立仪器测试。修正界面变量命名编译错误；仅对已批准的特殊权限 Manifest 元素标注 ProtectedPermissions 预期 Lint 例外，无全局错误忽略。最终构建 35 秒成功，Lint 0 错误/5 提示：PrivateApi 内部接口访问、缺少诊断图标、3 项文本本地化。PrivateApi 警告保留，接口成功访问不等于稳定公共 API。
 
 最终 APK 在授权前、临时 WSS 后、撤销后运行同一 ProbeTest，三次 OK (1 test)。受保护的 OEM 读取接口成功，读取 8 项 RF 技术/频率参数和 4 项默认路由；候选模拟方法仅做签名查询，未调用。最终权限序列 false/true/false。NFC、安全 NFC、Observe Mode、技术掩码、Reader Mode、默认支付服务与基线相同，未做支付交易。
 

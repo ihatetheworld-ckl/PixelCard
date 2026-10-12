@@ -46,7 +46,7 @@ RF 技术模式原始整数：0、1、2、-128、-127、-126、6、119；频率�
 
 - 编译、4 项只读白名单单元测试通过。
 - 最终版实机 ProbeTest 在授权前、临时授权后、撤销后各运行一次，均 OK (1 test)；这是同一仪器测试在三个权限状态下验证，不是射频测试。
-- Lint 0 错误、5 个硬编码文本提示。对 Manifest 的 WRITE_SECURE_SETTINGS 仅添加单项 ProtectedPermissions 例外：此开发诊断包由用户明确批准临时 ADB 授权；普通应用未添加该例外或权限。没有全局 Lint baseline。
+- Lint 0 错误、5 个提示：1 项 PrivateApi 反射访问内部接口警告、1 项诊断包图标提示、3 项文本本地化提示。保留 PrivateApi 警告，不能将诊断包当作稳定受支持的公共 SDK 集成。对 Manifest 的 WRITE_SECURE_SETTINGS 仅添加单项 ProtectedPermissions 例外：此开发诊断包由用户明确批准临时 ADB 授权；普通应用未添加该例外或权限。没有全局 Lint baseline。
 - APK：deliverables/PixelCard-UIDLab-0.1.1-debug.apk，校验见 SHA256SUMS.txt。
 
 运行脚本：scripts/RunUidReadOnlyDiagnostics.ps1。该脚本会授予权限，仅可在用户明确批准的设备与范围内运行，finally 撤销并核验。
