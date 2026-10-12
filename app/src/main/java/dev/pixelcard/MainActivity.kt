@@ -22,6 +22,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -44,6 +47,18 @@ class MainActivity : ComponentActivity() {
     private var clearDialog by mutableStateOf(false)
     private var deleteDialog by mutableStateOf(false)
     private var hceWaiting by mutableStateOf(false)
+    private var diagnosticKey by mutableStateOf("")
+    private var diagnosticBlock by mutableStateOf("1")
+    private var diagnosticAuthorized by mutableStateOf(false)
+    private var diagnosticKeyB by mutableStateOf(false)
+    private var diagnosticResult by mutableStateOf("")
+    private var diagnosticWaiting by mutableStateOf(false)
+    private val diagnosticLock = Any()
+    @Volatile private var diagnosticEpoch = 0L
+    private val activeDiagnostic = java.util.concurrent.atomic.AtomicReference<ClassicReadConnection?>(null)
+    private var diagnosticTimeout: Job? = null
+    private data class PendingRead(val uid: String, val block: Int, val key: ByteArray, val keyB: Boolean, val epoch: Long)
+    private var pendingRead: PendingRead? = null
     private var hceTimeout: Job? = null
     private val hceComponent get() = ComponentName(this, TestApduService::class.java)
     private val supportsHce get() = adapter != null && packageManager.hasSystemFeature(PackageManager.FEATURE_NFC_HOST_CARD_EMULATION)
@@ -103,7 +118,20 @@ class MainActivity : ComponentActivity() {
                                 item { Metadata(c) }
                                 item { Panel("此实体卡尚不能模拟", "目前仅保存元数据。前台 HCE 不能模拟 MIFARE Classic 或发射该卡固定 UID；没有验证校园终端。") }
                                 item { TextButton(onClick = { navigate("模拟实验室") }) { Text("查看独立测试卡") } }
+                                item { OutlinedButton(onClick = { navigate("授权只读诊断") }) { Text("已知密钥只读诊断") } }
                                 item { OutlinedButton(enabled = !busy, onClick = { deleteDialog = true }) { Text("删除这张卡") } }
+                            }
+                            "授权只读诊断" -> {
+                                item { Panel("${selected?.name ?: "未选择卡片"} · 单块读取", "仅使用你有权使用的已知密钥；每次手动开始后只认证一次、读取一个普通数据块。失败不重试，不读取扇区尾块，不修改原卡。密钥及结果不存入卡包，离开页面即清除。读取成功不代表能够模拟校园卡。") }
+                                item { OutlinedTextField(value = diagnosticBlock, onValueChange = { diagnosticBlock = it.take(2) }, enabled = !diagnosticWaiting,
+                                    label = { Text("数据块编号（1–62，排除尾块）") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth()) }
+                                item { OutlinedTextField(value = diagnosticKey, onValueChange = { diagnosticKey = it.take(12) }, enabled = !diagnosticWaiting,
+                                    label = { Text("12 位十六进制已知密钥") }, visualTransformation = PasswordVisualTransformation(),
+                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth()) }
+                                item { Row { Switch(checked = diagnosticKeyB, onCheckedChange = { diagnosticKeyB = it }, enabled = !diagnosticWaiting); Text(if (diagnosticKeyB) "使用 Key B" else "使用 Key A", Modifier.padding(12.dp)) } }
+                                item { Row { Checkbox(checked = diagnosticAuthorized, onCheckedChange = { diagnosticAuthorized = it }, enabled = !diagnosticWaiting); Text("我持有此卡，并有权使用该密钥读取所选数据块", Modifier.weight(1f)) } }
+                                item { Button(onClick = { if (diagnosticWaiting) clearDiagnostic() else armDiagnostic() }, enabled = diagnosticWaiting || (selected != null && diagnosticAuthorized && !busy)) { Text(if (diagnosticWaiting) "取消本次读取" else "开始一次读取，随后贴卡") } }
+                                if (diagnosticResult.isNotEmpty()) item { Panel("本次诊断", diagnosticResult) }
                             }
                             "模拟实验室" -> {
                                 item { Panel(if (supportsHce) "支持测试用 HCE" else "硬件不兼容", "PixelCard 自有测试卡 · ISO-DEP/APDU\n仅完成程序与设备检查，未通过外部读卡器射频测试。不会发射实体校园卡的 UID 或凭证。") }
@@ -153,6 +181,29 @@ class MainActivity : ComponentActivity() {
             finally { busy = false }
         }
     }
+    private fun armDiagnostic() {
+        var key: ByteArray? = null
+        try {
+            check(resumed && adapter?.isEnabled == true) { "请先解锁并启用 NFC" }
+            val card = selected ?: error("请先选择已保存卡片")
+            val block = diagnosticBlock.toIntOrNull() ?: error("数据块编号无效")
+            val parsed = ClassicReadPolicy.parseKey(diagnosticKey); key = parsed
+            ClassicReadPolicy.validate(block, parsed, diagnosticAuthorized)
+            diagnosticEpoch++
+            synchronized(diagnosticLock) { pendingRead?.key?.fill(0); pendingRead = PendingRead(card.uid, block, parsed, diagnosticKeyB, diagnosticEpoch) }
+            key = null; diagnosticKey = ""; diagnosticWaiting = true; diagnosticResult = "请贴上所选实体卡；等待读取。"; message = ""
+            diagnosticTimeout?.cancel()
+            diagnosticTimeout = lifecycleScope.launch { delay(120_000); clearDiagnostic() }
+        } catch (e: Exception) { diagnosticKey = ""; message = e.message ?: "无法开始诊断" }
+        finally { key?.fill(0) }
+    }
+    private fun clearDiagnostic() {
+        diagnosticEpoch++
+        synchronized(diagnosticLock) { pendingRead?.key?.fill(0); pendingRead = null }
+        activeDiagnostic.getAndSet(null)?.let { runCatching { it.close() } }
+        diagnosticTimeout?.cancel(); diagnosticTimeout = null
+        diagnosticKey = ""; diagnosticResult = ""; diagnosticWaiting = false; diagnosticAuthorized = false
+    }
     private fun startHce() {
         if (!resumed || page != "模拟实验室" || !supportsHce || adapter?.isEnabled != true || getSystemService(KeyguardManager::class.java).isDeviceLocked) {
             message = "请先解锁手机、启用系统 NFC，再在模拟实验室开始。"; return
@@ -173,15 +224,37 @@ class MainActivity : ComponentActivity() {
         try { packageManager.setComponentEnabledSetting(hceComponent, PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP) }
         catch (e: Exception) { message = "测试应答已停止，但系统未确认服务注销；请退出应用后重试。" }
     }
-    private fun navigate(next: String) { if (next != "模拟实验室") stopHce(); page = next; updateReader() }
-    override fun onResume() { super.onResume(); resumed = true; nfcEnabled = adapter?.isEnabled == true; updateReader() }
-    override fun onPause() { resumed = false; stopHce(); updateReader(); super.onPause() }
+    private fun navigate(next: String) {
+        if (next != "模拟实验室") stopHce()
+        if (next != "授权只读诊断") { clearDiagnostic(); window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE) }
+        page = next
+        if (next == "授权只读诊断") window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        updateReader()
+    }
+    override fun onResume() { super.onResume(); resumed = true; nfcEnabled = adapter?.isEnabled == true; if (page == "授权只读诊断") window.addFlags(WindowManager.LayoutParams.FLAG_SECURE); updateReader() }
+    override fun onPause() { resumed = false; stopHce(); clearDiagnostic(); updateReader(); super.onPause() }
     private fun updateReader() {
         val nfc = adapter ?: return
-        val shouldRead = resumed && page == "添加 NFC 卡" && nfc.isEnabled
+        val shouldRead = resumed && page in listOf("添加 NFC 卡", "授权只读诊断") && nfc.isEnabled
         try {
             if (shouldRead && !reading) {
                 nfc.enableReaderMode(this, { tag ->
+                    val request = synchronized(diagnosticLock) { pendingRead.also { pendingRead = null } }
+                    if (request != null) {
+                        var connection: ClassicReadConnection? = null
+                        try {
+                            val data = NfcReader.readAuthorizedBlock(tag, request.uid, request.block, request.key, request.keyB,
+                                isActive = { diagnosticEpoch == request.epoch }, onConnection = { connection = it; activeDiagnostic.set(it) })
+                            val result = "数据块 ${request.block}：${data.hex()}\n一次授权认证读取成功；未写卡，不证明模拟可用。"
+                            data.fill(0)
+                            runOnUiThread { if (resumed && page == "授权只读诊断" && diagnosticEpoch == request.epoch) { diagnosticResult = result; diagnosticWaiting = false; diagnosticTimeout?.cancel() } }
+                        } catch (e: Exception) {
+                            val failure = if (e is ClassicAuthenticationRejected) "认证被拒绝；本次密钥未通过该扇区认证。没有重试或读取。"
+                                else "读取未完成；可能是卡片不匹配、不支持 Classic 1K、断链或访问被拒绝。不能据此判定密钥错误，没有自动重试。"
+                            runOnUiThread { if (resumed && page == "授权只读诊断" && diagnosticEpoch == request.epoch) { diagnosticResult = failure; diagnosticWaiting = false; diagnosticTimeout?.cancel() } }
+                        } finally { request.key.fill(0); connection?.let { activeDiagnostic.compareAndSet(it, null) } }
+                        return@enableReaderMode
+                    }
                     try {
                         val record = NfcReader.inspect(tag)
                         runOnUiThread { if (resumed && page == "添加 NFC 卡") { draft = record; message = "" } }
@@ -211,5 +284,5 @@ class MainActivity : ComponentActivity() {
     }
 }
 @Composable private fun Metadata(c: CardRecord) {
-    Panel(c.type, "UID：${c.uid.ifEmpty { "未提供" }} (${c.uid.length / 2} 字节)\nATQA：${c.atqa ?: "未提供"}（API 字节顺序）\nSAK：${c.sak?.let { "%02X".format(it) } ?: "未提供"}\n扇区：${c.sectors ?: "未知"} · 容量：${c.capacity?.let { "$it 字节" } ?: "未知"}\n技术：${c.technologies.joinToString("\n")}\n\n${c.evidence}\n\n只读诊断：本阶段仅元数据；未认证、未读取受保护扇区。")
+    Panel(c.type, "UID：${c.uid.ifEmpty { "未提供" }} (${c.uid.length / 2} 字节)\nATQA：${c.atqa ?: "未提供"}（API 字节顺序）\nSAK：${c.sak?.let { "%02X".format(it) } ?: "未提供"}\n扇区：${c.sectors ?: "未知"} · 容量：${c.capacity?.let { "$it 字节" } ?: "未知"}\n技术：${c.technologies.joinToString("\n")}\n\n${c.evidence}\n\n这份卡包记录仅含元数据，没有保存受保护扇区。已知密钥单块诊断结果不写入卡包。")
 }

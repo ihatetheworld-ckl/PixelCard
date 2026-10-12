@@ -46,4 +46,6 @@ JDK 17（推荐维护版本）、Android SDK Platform 36、Build Tools 36.0.0；
 
 `uidlab` 是独立应用 dev.pixelcard.uidlab，与正常卡包隔离。用户批准后已完成短时 WRITE_SECURE_SETTINGS 诊断并撤销权限；没有修改 NFC 配置或调用 UID 模拟。诊断 APK：deliverables/PixelCard-UIDLab-0.1.1-debug.apk，不是校园卡模拟 APK。结果见 [UID_DIAGNOSTIC_RESULTS.md](UID_DIAGNOSTIC_RESULTS.md)。单独构建：`gradlew.bat :uidlab:assembleDebug :uidlab:testDebugUnitTest :uidlab:lintDebug`。
 
-当前按用户要求只做本地开发，不连接 Pixel、不运行 ADB 或实机测试。常规 Gradle 编译与 JVM 单元测试不会安装应用、授予权限或访问设备。`RunUidReadOnlyDiagnostics.ps1` 是此前诊断记录的复现脚本，当前不得运行；恢复设备测试须由用户重新明确要求。
+用户现已重新要求连接 Pixel 开发，恢复普通安装和只读设备验收；这不扩大此前特权诊断授权至 NFC 配置写入。`RunUidReadOnlyDiagnostics.ps1` 会授予特殊权限，不能因普通设备调试而直接运行。
+
+0.3.0 新增 [合法已知密钥单块只读诊断](AUTHORIZED_READ_DIAGNOSTICS.md)，密钥与结果均不持久化。APK 见 deliverables/PixelCard-0.3.0-debug.apk。完整校园卡复制及模拟尚未实现，不能把数据读取或界面状态当作刷卡成功。

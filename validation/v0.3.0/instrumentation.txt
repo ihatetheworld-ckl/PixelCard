@@ -1,0 +1,8 @@
+
+dev.pixelcard.VaultStoreTest:.
+
+Time: 0.067
+
+OK (1 test)
+
+

@@ -34,4 +34,4 @@ adb shell pm revoke dev.pixelcard.uidlab android.permission.WRITE_SECURE_SETTING
 
 用户已批准隔离包的特权诊断、明确暂不修改 NFC 配置。已创建并安装 dev.pixelcard.uidlab，临时授权完成白名单只读采集后撤销，撤销后验证为未授予。没有调用模拟或配置写入方法。结果见 [UID_DIAGNOSTIC_RESULTS.md](UID_DIAGNOSTIC_RESULTS.md)。修改控制器配置的授权仍未取得，恢复前提也尚未满足。
 
-用户随后要求仅做项目开发、不连接 Pixel 测试。当前停止所有 ADB/实机操作，只进行本地编译和单元测试；此前诊断结果是历史记录，不表示仍在进行设备实验。
+用户曾要求仅做项目开发，后重新要求连接 Pixel 继续开发。普通设备调试已恢复；此前特权诊断结果仍是历史记录，不自动授权重新授予权限或 NFC 配置写入。UID 发射的恢复与外部读卡验证前提仍未满足。
