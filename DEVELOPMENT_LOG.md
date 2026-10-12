@@ -71,3 +71,9 @@ NFC 服务验证：添加页前台 flags=143、mEnableReader=true、mTechMask=15
 用户最后调整为仅进行项目开发，不连接 Pixel 测试。收到调整时临时权限已经撤销、隔离测试包已清理。之后未执行 ADB，仅整理项目并运行本地构建/单元测试。后续设备实验需用户重新明确要求，控制器写入仍未授权。
 
 调整后在电脑重新执行 :app:testDebugUnitTest 与 :uidlab:testDebugUnitTest --rerun-tasks，48 项任务实际执行、26 秒通过。普通模块 31 项、诊断模块 4 项，总计 35 项 JVM 测试全部通过；没有连接设备。记录见 validation/local-regression。
+
+## 运行环境迁移与 GitHub 发布准备
+
+按用户要求将 SDK、Temurin JDK 17.0.20.1、Gradle 8.13、依赖缓存及安装归档从项目 .tools 迁移至 D:\RuntimeEnvironment。保留原有软件，不更改全局 PATH、默认 Java 或系统代理；更新本机 SDK 路径与构建脚本，新增 RUNTIME_ENVIRONMENT.md。旧 ADB 电脑服务占用少量工具文件，仅通过进程管理停止旧服务并校验迁移，没有连接设备或调用 ADB。
+
+使用迁移后的环境重跑全部编译、JVM 测试、Lint 和测试 APK 编译：59 秒成功，158 项任务实际执行，35 项 JVM 测试通过。保留此前诊断模块的内部接口 Lint 提示；没有执行仪器测试或宣称新增实机验证。记录见 validation/runtime-migration。上传前私有路径及令牌/私钥模式检查通过；GitHub CLI 来自官方发布并核对官方 SHA-256，发布需完成用户浏览器登录。

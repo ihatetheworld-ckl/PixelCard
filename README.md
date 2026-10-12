@@ -26,7 +26,7 @@ JDK 17（推荐维护版本）、Android SDK Platform 36、Build Tools 36.0.0；
 
 应用 APK：`app/build/outputs/apk/debug/app-debug.apk`；交付副本见 `deliverables/`。测试 APK 不能替代应用 APK。
 
-本次工具隔离在开发工作目录 `.tools/`，不提交到 Git。迁移到 D 盘后 `local.properties` 仍指向该实际 SDK；换电脑需自行配置 SDK。构建过程需要网络下载依赖，应用运行不需要网络。
+本机工具已迁移至 `D:\RuntimeEnvironment`，不提交到 Git。使用 `scripts/Build.ps1` 自动选用迁移后的 JDK、Gradle 缓存和短临时目录；SDK 路径由未提交的 `local.properties` 指定。布局及复现说明见 [RUNTIME_ENVIRONMENT.md](RUNTIME_ENVIRONMENT.md)。换电脑需自行配置 SDK。构建过程需要网络下载依赖，应用运行不需要网络。
 
 ## 使用
 

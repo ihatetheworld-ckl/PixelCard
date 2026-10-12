@@ -1,0 +1,47 @@
+C:\Users\bangbangckl\Documents\Codex\2026-10-12\d-codexworkspace-pixelcard-android-nfc-kotlin\uidlab\src\main\java\dev\pixelcard\uidlab\ReadOnlyProbe.kt:37: Warning: Accessing internal APIs via reflection is not supported and may not work on all devices or in the future [PrivateApi]
+            Class.forName("android.nfc.NfcOemExtension").methods.filter { it.name == "emulateNfcTechnologyATag" }
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "PrivateApi":
+   Using reflection to access hidden/private Android APIs is not safe; it will
+   often not work on devices from other vendors, and it may suddenly stop
+   working (if the API is removed) or crash spectacularly (if the API behavior
+   changes, since there are no guarantees for compatibility).
+
+   https://developer.android.com/preview/restrictions-non-sdk-interfaces
+
+C:\Users\bangbangckl\Documents\Codex\2026-10-12\d-codexworkspace-pixelcard-android-nfc-kotlin\uidlab\src\main\AndroidManifest.xml:6: Warning: Should explicitly set android:icon, there is no default [MissingApplicationIcon]
+    <application android:label="PixelCard UID 只读诊断" android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/data_extraction_rules" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+     ~~~~~~~~~~~
+
+   Explanation for issues of type "MissingApplicationIcon":
+   You should set an icon for the application as whole because there is no
+   default. This attribute must be set as a reference to a drawable resource
+   containing the image (for example @drawable/icon).
+
+   https://developer.android.com/studio/publish/preparing#publishing-configure
+
+C:\Users\bangbangckl\Documents\Codex\2026-10-12\d-codexworkspace-pixelcard-android-nfc-kotlin\uidlab\src\main\java\dev\pixelcard\uidlab\DiagnosticActivity.kt:16: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        val introduction = TextView(this).apply { textSize = 16f; text = "PixelCard UID 只读诊断\n\n独立实验包；没有 UID 发射或 NFC 配置修改功能。权限仅临时用于读取接口诊断；结果不上传。不能作为校园卡使用。" }
+                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\bangbangckl\Documents\Codex\2026-10-12\d-codexworkspace-pixelcard-android-nfc-kotlin\uidlab\src\main\java\dev\pixelcard\uidlab\DiagnosticActivity.kt:16: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        val introduction = TextView(this).apply { textSize = 16f; text = "PixelCard UID 只读诊断\n\n独立实验包；没有 UID 发射或 NFC 配置修改功能。权限仅临时用于读取接口诊断；结果不上传。不能作为校园卡使用。" }
+                                                                          ~~~~~~~~~~~~~~~~~~
+C:\Users\bangbangckl\Documents\Codex\2026-10-12\d-codexworkspace-pixelcard-android-nfc-kotlin\uidlab\src\main\java\dev\pixelcard\uidlab\DiagnosticActivity.kt:16: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        val introduction = TextView(this).apply { textSize = 16f; text = "PixelCard UID 只读诊断\n\n独立实验包；没有 UID 发射或 NFC 配置修改功能。权限仅临时用于读取接口诊断；结果不上传。不能作为校园卡使用。" }
+                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+0 errors, 5 warnings
