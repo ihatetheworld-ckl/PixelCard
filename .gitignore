@@ -1,0 +1,10 @@
+.tools/
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+diagnostics/private/
+.tmp/
+build-*.log
+emulator-setup.log

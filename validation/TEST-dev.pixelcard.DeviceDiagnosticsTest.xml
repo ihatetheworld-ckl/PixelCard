@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.pixelcard.DeviceDiagnosticsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-12T11:31:46.593Z" hostname="COMPUTER-CKL952" time="0.003">
+  <properties/>
+  <testcase name="firmwareEvidenceIsLabeled" classname="dev.pixelcard.DeviceDiagnosticsTest" time="0.002"/>
+  <testcase name="commentDoesNotConfirmChip" classname="dev.pixelcard.DeviceDiagnosticsTest" time="0.0"/>
+  <testcase name="driverNameAloneDoesNotInventChip" classname="dev.pixelcard.DeviceDiagnosticsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.pixelcard.VaultCipherTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-12T11:31:46.598Z" hostname="COMPUTER-CKL952" time="0.018">
+  <properties/>
+  <testcase name="nonceTamperRejected" classname="dev.pixelcard.VaultCipherTest" time="0.012"/>
+  <testcase name="unknownVersionRejected" classname="dev.pixelcard.VaultCipherTest" time="0.001"/>
+  <testcase name="roundTripAndRandomNonce" classname="dev.pixelcard.VaultCipherTest" time="0.002"/>
+  <testcase name="wrongKeyRejected" classname="dev.pixelcard.VaultCipherTest" time="0.001"/>
+  <testcase name="truncatedEnvelopeRejected" classname="dev.pixelcard.VaultCipherTest" time="0.0"/>
+  <testcase name="tamperRejected" classname="dev.pixelcard.VaultCipherTest" time="0.0"/>
+  <testcase name="emptyRoundTrip" classname="dev.pixelcard.VaultCipherTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
