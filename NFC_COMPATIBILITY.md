@@ -4,7 +4,7 @@
 
 | 能力 | 本项目第一阶段 | 免 Root 公开 Android 能力 |
 |---|---|---|
-| NFC-A 元数据读取 | 已实现，实机待验 | Reader Mode / Tag / NfcA |
+| NFC-A 元数据读取 | 已实现，用户实卡实机通过 | Reader Mode / Tag / NfcA |
 | MIFARE Classic 扇区读取 | 未实现 | 依赖实际硬件与 MifareClassic 技术支持，并须已知合法密钥 |
 | 任意固定 4 字节 UID 发射 | 未实现、未证实 | 标准 HCE 无 UID 设置接口 |
 | ISO-DEP / ISO 7816-4 APDU | 下一阶段测试原型 | HostApduService；NFC-A 必需，NFC-B 可选，须核验设备 |
@@ -28,7 +28,7 @@ TensorCardEmulator 自述依赖 Root 模块，测试 stock Android 16，且仅�
 
 系统特征声明 NFC / HCE / HCE-F / eSE / com.nxp.mifare。`com.nxp.mifare` 是兼容性特征名，不证明芯片来自 NXP。NFC 服务基线为 on，Secure NFC=false，Observe Mode 支持=true、启用=false，默认钱包角色持有者与支付服务为 Google Play services / Google Pay。只是状态快照，不是支付交易成功证据。原始 dumpsys 保存在 Git 忽略的私有诊断目录，不上传。
 
-用户描述的实体卡是 4 字节 UID 的 Classic 1K；实际 UID、ATQA、SAK 和技术列表均未实扫。MIFARE Classic 1K 标称 1024 字节、16 扇区，但部分空间是制造商块和扇区访问控制，不等于 1024 字节自由数据。SAK 特征并非芯片身份或真实性证明。
+用户提供实体卡实扫：Android 报告 MifareClassic / NfcA，4 字节 UID（不披露值）、ATQA 0400（API 原始字节顺序）、SAK 08、容量 1024 字节、16 扇区。卡片已经本地加密保存并在重启后重载。没有进行扇区认证，也未与独立读卡器比对。Classic 1K 部分空间是制造商块和扇区访问控制，不等于 1024 字节自由数据；SAK 特征不是芯片真实性证明。
 
 ## 为什么不能直接复制校园卡到 Google Wallet？
 

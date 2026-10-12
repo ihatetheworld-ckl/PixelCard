@@ -24,11 +24,17 @@ Kotlin / Compose / Material 3 Android 项目与 Gradle Wrapper（8.13，官方 S
 
 Debug APK 和隔离测试 APK 已安装到 Pixel。Android 仪器测试 `VaultStoreTest`：OK (1 test)，真实 Keystore 加密/重载、密文随机、篡改拒绝及清除测试文件/密钥通过。测试使用独立存储名，不修改正式卡包。
 
-首页启动成功并目视检查截图；安装后的 NFC/安全 NFC/Observe Mode/默认支付服务与基线一致。没有进行真实 Wallet 付款。随后手机锁屏，页面点击未生效，此次不能算 Reader Mode 生命周期测试通过。
+首页启动成功并目视检查截图；安装后的 NFC/安全 NFC/Observe Mode/默认支付服务与基线一致。早期页面操作被自动锁屏打断，未将这些尝试计为成功；用户再次解锁后继续完成验证。
+
+用户实际贴卡并保存，详情显示 MIFARE Classic 1K、4 字节 UID（报告隐藏值）、ATQA 0400（API 原始顺序）、SAK 08、MifareClassic 与 NfcA 技术、16 扇区、1024 字节。没有认证或读取扇区内容。强制停止并重新启动应用后仍能查看该卡及详情，确认真实卡片加密保存/重载有效。
+
+NFC 服务验证：添加页前台 flags=143、mEnableReader=true、mTechMask=15；离开页面 flags=0、默认掩码恢复。切到后台同样 mEnableReader=false；返回添加页可恢复读卡，最终退出后 mEnableReader=false、mTechMask=default。默认支付组件与钱包角色仍为 Google Play services / Google Pay；NFC、Secure NFC、Observe Mode 与基线一致。未进行真实 Wallet 付款，不能把状态相同当作交易共存成功。
+
+独立仪器测试包已卸载，保留 PixelCard 和用户保存的实体卡元数据，最终停留于卡包并释放读卡模式。没有授予特殊权限或修改持久系统配置。
 
 ## 尚未验证
 
-实体校园卡元数据、受保护扇区读取、真实终端 UID 发射、APDU 射频通信、MIFARE Classic 模拟、Wallet 实际支付和特殊权限实验。没有 Root / Bootloader / 权限授予 / 系统配置改动。
+受保护扇区读取、真实终端 UID 发射、APDU 射频通信、MIFARE Classic 模拟、Wallet 实际支付和特殊权限实验。没有 Root / Bootloader / 特殊权限授予 / 持久系统配置改动。实卡元数据并未与另一独立读卡器比对，当前证据来自手机 Android NFC API。
 
 ## 交付位置
 

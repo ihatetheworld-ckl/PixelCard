@@ -11,6 +11,8 @@
 
 实际运行结果由 DEVELOPMENT_LOG.md 记录，测试 APK 构建成功不代表仪器测试已经运行。
 
+本次结果：17 项 JVM 测试与 1 项 Pixel 实机 Keystore 仪器测试通过；实卡元数据、保存重载、页面退出/后台释放 Reader Mode 通过。Wallet 仅验证角色、组件与 NFC 状态基线相同，真实付款仍待用户自行验证。详情见 validation/DEVICE_RESULTS.md。
+
 ## 第一阶段实机验收（待连接）
 
 | 场景 | 预期 |

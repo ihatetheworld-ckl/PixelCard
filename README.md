@@ -36,6 +36,6 @@ JDK 17（推荐维护版本）、Android SDK Platform 36、Build Tools 36.0.0；
 
 ## 验证范围
 
-参阅 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)、[TEST_PLAN.md](TEST_PLAN.md)。17 项 JVM 单元测试、Lint 和最终 APK 构建通过；已安装到 Pixel 9 Pro / Android 17，真实 Keystore 仪器测试通过，首页运行与安装后钱包基线已检查。未测试校园卡刷卡或 Google Wallet 交易，不能据此声称“刷卡成功”。
+参阅 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)、[TEST_PLAN.md](TEST_PLAN.md)。17 项 JVM 单元测试、Lint 和最终 APK 构建通过；已安装到 Pixel 9 Pro / Android 17，真实 Keystore 仪器测试通过。实卡读取到 Classic 1K、4 字节 UID、ATQA/SAK、16 扇区/1024 字节，保存并重启后重载正常；前台/后台 Reader Mode 启停及钱包基线未变已检查。未测试校园门禁或 Google Wallet 交易，不能据此声称“刷卡成功”。
 
 协议与权限结论见 [NFC_COMPATIBILITY.md](NFC_COMPATIBILITY.md)；安全边界见 [SECURITY.md](SECURITY.md)；后续见 [ROADMAP.md](ROADMAP.md)。
