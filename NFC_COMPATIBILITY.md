@@ -2,12 +2,12 @@
 
 调研日期：2026-10-12。本文件为第一阶段预研，不替代设备测试。
 
-| 能力 | 本项目第一阶段 | 免 Root 公开 Android 能力 |
+| 能力 | 当前项目 | 免 Root 公开 Android 能力 |
 |---|---|---|
 | NFC-A 元数据读取 | 已实现，用户实卡实机通过 | Reader Mode / Tag / NfcA |
 | MIFARE Classic 扇区读取 | 未实现 | 依赖实际硬件与 MifareClassic 技术支持，并须已知合法密钥 |
 | 任意固定 4 字节 UID 发射 | 未实现、未证实 | 标准 HCE 无 UID 设置接口 |
-| ISO-DEP / ISO 7816-4 APDU | 下一阶段测试原型 | HostApduService；NFC-A 必需，NFC-B 可选，须核验设备 |
+| ISO-DEP / ISO 7816-4 APDU | 0.2.0 前台测试原型，协议软件测试通过，射频待验 | HostApduService；NFC-A 必需，NFC-B 可选，须核验设备 |
 | NFC-F HCE | 未实现 | 独立 HostNfcFService / 硬件特征，不等于 Classic |
 | MIFARE Classic 协议模拟 | 不支持 | 标准 HCE 不覆盖 Classic 的底层协议 / Crypto1 |
 | 安全元件正式凭证 | 不支持 | 需要发卡方、平台及安全元件授权签发与生命周期管理 |

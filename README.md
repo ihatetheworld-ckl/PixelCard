@@ -1,4 +1,4 @@
-# PixelCard · 第一阶段
+# PixelCard · 0.2.0
 
 独立 Android NFC 元数据读卡器与本地加密卡包，面向 Pixel 9 Pro，Kotlin / Compose / Material 3。并非 Google Wallet 或校园发卡方产品。
 
@@ -10,7 +10,9 @@
 - Android Keystore AES-256-GCM 加密整个卡包（含 UID / 名称），AtomicFile 提交；无网络权限、无账户、无备份。
 - 六个页面：我的卡包、添加 NFC 卡、卡片详情、模拟实验室、设备兼容性检测、设置与隐私。
 
-本阶段不认证或读取受保护扇区，不提供钥匙导入、写卡、校园门禁模拟、HCE 服务或特殊权限实验。兼容性页只展示本机系统特征，不把 HCE 特征视为验证通过。模拟状态默认“未检测”。
+不认证或读取受保护扇区，不提供钥匙导入、写卡、校园门禁模拟或特殊权限实验。实体卡模拟仍不可用。
+
+0.2.0 增加独立的前台测试 HCE 卡：打开模拟实验室 → 手动开始 → 等待自有读卡器；停止、离开、切后台或两分钟超时后停止。保留 Google Wallet 为默认钱包；无支付 AID 或前台钱包优先服务请求。状态“支持测试用 HCE”不代表已通过射频验证。协议及自有读卡器脚本见 [HCE_TESTING.md](HCE_TESTING.md)。
 
 ## 构建
 
@@ -36,6 +38,6 @@ JDK 17（推荐维护版本）、Android SDK Platform 36、Build Tools 36.0.0；
 
 ## 验证范围
 
-参阅 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)、[TEST_PLAN.md](TEST_PLAN.md)。17 项 JVM 单元测试、Lint 和最终 APK 构建通过；已安装到 Pixel 9 Pro / Android 17，真实 Keystore 仪器测试通过。实卡读取到 Classic 1K、4 字节 UID、ATQA/SAK、16 扇区/1024 字节，保存并重启后重载正常；前台/后台 Reader Mode 启停及钱包基线未变已检查。未测试校园门禁或 Google Wallet 交易，不能据此声称“刷卡成功”。
+参阅 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)、[TEST_PLAN.md](TEST_PLAN.md)。第一阶段已在 Pixel 9 Pro / Android 17 验证 Classic 1K 元数据、保存重载及 Reader Mode 生命周期；0.2.0 已通过 31 项 JVM 测试、Lint 和实机 Keystore 回归。校园门禁、UID 发射、HCE 射频通信及 Google Wallet 交易未验证，不能据此声称“刷卡成功”。
 
 协议与权限结论见 [NFC_COMPATIBILITY.md](NFC_COMPATIBILITY.md)；安全边界见 [SECURITY.md](SECURITY.md)；后续见 [ROADMAP.md](ROADMAP.md)。

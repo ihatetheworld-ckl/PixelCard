@@ -4,6 +4,9 @@ import android.nfc.NfcAdapter
 import android.os.Build
 import android.os.Bundle
 import android.content.pm.PackageManager
+import android.content.ComponentName
+import android.app.KeyguardManager
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
@@ -23,6 +26,8 @@ import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
     private var page by mutableStateOf("我的卡包")
@@ -38,11 +43,16 @@ class MainActivity : ComponentActivity() {
     private var reading by mutableStateOf(false)
     private var clearDialog by mutableStateOf(false)
     private var deleteDialog by mutableStateOf(false)
+    private var hceWaiting by mutableStateOf(false)
+    private var hceTimeout: Job? = null
+    private val hceComponent get() = ComponentName(this, TestApduService::class.java)
+    private val supportsHce get() = adapter != null && packageManager.hasSystemFeature(PackageManager.FEATURE_NFC_HOST_CARD_EMULATION)
     private val store by lazy { VaultStore(this) }
     private val adapter by lazy { NfcAdapter.getDefaultAdapter(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        stopHce()
         lifecycleScope.launch {
             controller = withContext(Dispatchers.IO) { DeviceDiagnostics.controller() }
             try { cards = withContext(Dispatchers.IO) { store.load() } }
@@ -50,7 +60,7 @@ class MainActivity : ComponentActivity() {
             finally { busy = false }
         }
         setContent {
-            MaterialTheme(colorScheme = lightColorScheme(primary = Color(0xFF325A46), background = Color(0xFFF5F6F1), surface = Color(0xFFF5F6F1))) {
+            MaterialTheme(colorScheme = lightColorScheme(primary = Color(0xFF325A46), secondary = Color(0xFF325A46), secondaryContainer = Color(0xFFD5EBDD), surfaceContainer = Color(0xFFE9EDE5), background = Color(0xFFF5F6F1), surface = Color(0xFFF5F6F1))) {
                 BackHandler(page != "我的卡包") { navigate("我的卡包") }
                 Scaffold(bottomBar = {
                     NavigationBar {
@@ -70,6 +80,8 @@ class MainActivity : ComponentActivity() {
                                     Spacer(Modifier.height(16.dp)); Button(onClick = { draft = null; navigate("添加 NFC 卡") }, enabled = !busy && !locked) { Text("＋ 添加 NFC 卡") } }
                                 if (cards.isEmpty()) item { Panel("你的卡包，从一张卡开始", "扫描并保存卡片信息。保存元数据不代表复制凭证或具备模拟能力。") }
                                 items(cards, key = { it.id }) { c -> CardCover(c) { selected = c; navigate("卡片详情") } }
+                                item { Panel("PixelCard 测试卡", "支持前台测试用 HCE。与你保存的实体卡独立，仅用于自建测试读卡器。")
+                                    TextButton(onClick = { navigate("模拟实验室") }) { Text("选择测试卡") } }
                             }
                             "添加 NFC 卡" -> {
                                 item { Panel("${if (reading) "等待读卡" else "读卡尚未启动"}", when {
@@ -89,23 +101,26 @@ class MainActivity : ComponentActivity() {
                             "卡片详情" -> selected?.let { c ->
                                 item { CardCover(c) {} }
                                 item { Metadata(c) }
-                                item { Panel("模拟状态：未检测", "本阶段只读元数据。不会把卡包中保存的 UID 发射出去，也未验证任何校园终端。") }
+                                item { Panel("此实体卡尚不能模拟", "目前仅保存元数据。前台 HCE 不能模拟 MIFARE Classic 或发射该卡固定 UID；没有验证校园终端。") }
+                                item { TextButton(onClick = { navigate("模拟实验室") }) { Text("查看独立测试卡") } }
                                 item { OutlinedButton(enabled = !busy, onClick = { deleteDialog = true }) { Text("删除这张卡") } }
                             }
                             "模拟实验室" -> {
-                                item { Panel("未检测", "第一阶段没有模拟服务。UID、ISO-DEP/APDU、MIFARE Classic 与安全元件凭证是不同能力。") }
-                                item { Panel("实验边界", "后续仅为自建读卡器实现测试 HCE。公开 HCE 不提供设置实体卡 UID 的接口；特殊权限研究尚未启用。") }
+                                item { Panel(if (supportsHce) "支持测试用 HCE" else "硬件不兼容", "PixelCard 自有测试卡 · ISO-DEP/APDU\n仅完成程序与设备检查，未通过外部读卡器射频测试。不会发射实体校园卡的 UID 或凭证。") }
+                                item { Panel(if (hceWaiting) "等待读卡器 · 最长 2 分钟" else "测试卡已停止", "打开本页，点击开始，再贴近你的测试读卡器。离开本页、切到后台或超时即停止；返回后需要再次点击。Google Wallet 保持默认钱包。") }
+                                item { Button(onClick = { if (hceWaiting) stopHce() else startHce() }, enabled = hceWaiting || supportsHce) { Text(if (hceWaiting) "停止测试卡" else "开始使用测试卡") } }
+                                item { Panel("实体卡限制", "你的 MIFARE Classic 卡当前不能作为门卡使用。公开 HCE 不提供设置实体卡 UID 的接口；特殊权限实验未启用。") }
                                 item { Text("状态标准：" + EmulationStatus.entries.joinToString(" · ") { it.label }) }
                                 item { Button(onClick = { navigate("设备兼容性检测") }) { Text("查看设备能力") } }
                             }
                             "设备兼容性检测" -> {
                                 item { Panel("${Build.MANUFACTURER} ${Build.MODEL}", "Android ${Build.VERSION.RELEASE} / API ${Build.VERSION.SDK_INT}\nNFC：${adapter != null} · 开启：$nfcEnabled\nHCE 系统特征：${packageManager.hasSystemFeature(PackageManager.FEATURE_NFC_HOST_CARD_EMULATION)}") }
                                 item { Panel("控制器证据", "$controller\nAndroid 公开 API 不直接报告 NFC 芯片型号。") }
-                                item { Panel("模拟状态：未检测", "系统声明 HCE 特征不等于本项目测试通过。MifareClassic 读取能力要看实卡技术列表；UID 模拟未获证实。") }
+                                item { Panel(if (supportsHce) "支持测试用 HCE" else "硬件不兼容", "系统特征与测试原型可用；尚未通过外部读卡器射频验证。MIFARE Classic 读取能力和 UID 模拟是不同能力。") }
                             }
                             "设置与隐私" -> {
                                 item { Panel("离线 · 无账户", "没有互联网权限，不上传 UID 或凭证。卡包使用 Keystore AES-256-GCM；禁用备份，密钥不导出。") }
-                                item { Panel("Google Wallet 共存", "不请求默认钱包，不注册支付 AID，不修改系统设置。读卡页前台会临时占用 NFC，退出页面或切到后台自动释放。") }
+                                item { Panel("Google Wallet 共存", "保留默认钱包。测试卡只在模拟实验室前台手动开始，停止或离开后禁用；只使用独立测试协议。读卡页前台会暂时占用 NFC，付款前退出。") }
                                 item { Button(onClick = { navigate("设备兼容性检测") }) { Text("设备兼容性检测") } }
                                 item { OutlinedButton(enabled = !busy, onClick = { clearDialog = true }) { Text("清除全部本地数据") } }
                             }
@@ -138,9 +153,29 @@ class MainActivity : ComponentActivity() {
             finally { busy = false }
         }
     }
-    private fun navigate(next: String) { page = next; updateReader() }
+    private fun startHce() {
+        if (!resumed || page != "模拟实验室" || !supportsHce || adapter?.isEnabled != true || getSystemService(KeyguardManager::class.java).isDeviceLocked) {
+            message = "请先解锁手机、启用系统 NFC，再在模拟实验室开始。"; return
+        }
+        try {
+            TestHceSession.lease.start()
+            packageManager.setComponentEnabledSetting(hceComponent, PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP)
+            hceWaiting = true; message = ""
+            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            hceTimeout?.cancel()
+            hceTimeout = lifecycleScope.launch { delay(120_000); stopHce() }
+        } catch (e: Exception) { stopHce(); message = "系统未允许启动测试卡，已停止。" }
+    }
+    private fun stopHce() {
+        TestHceSession.lease.stop(); hceWaiting = false
+        hceTimeout?.cancel(); hceTimeout = null
+        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        try { packageManager.setComponentEnabledSetting(hceComponent, PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP) }
+        catch (e: Exception) { message = "测试应答已停止，但系统未确认服务注销；请退出应用后重试。" }
+    }
+    private fun navigate(next: String) { if (next != "模拟实验室") stopHce(); page = next; updateReader() }
     override fun onResume() { super.onResume(); resumed = true; nfcEnabled = adapter?.isEnabled == true; updateReader() }
-    override fun onPause() { resumed = false; updateReader(); super.onPause() }
+    override fun onPause() { resumed = false; stopHce(); updateReader(); super.onPause() }
     private fun updateReader() {
         val nfc = adapter ?: return
         val shouldRead = resumed && page == "添加 NFC 卡" && nfc.isEnabled

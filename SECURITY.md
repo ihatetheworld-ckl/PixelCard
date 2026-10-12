@@ -2,7 +2,9 @@
 
 ## 本阶段边界
 
-Manifest 仅声明普通 NFC 权限；无 INTERNET、WRITE_SECURE_SETTINGS、默认钱包角色请求、HCE 服务、支付 AID、Root、Bootloader 或系统修改。所有 NFC 数据取自 Android 元数据接口；不 connect / transceive / authenticate，不读写受保护扇区。
+Manifest 请求普通 NFC 权限及 AndroidX 本包动态接收器保护；无 INTERNET、WRITE_SECURE_SETTINGS、默认钱包角色请求、支付 AID、Root 或 Bootloader 修改。实体卡数据取自 Android 元数据接口；不 connect / transceive / authenticate，不读写受保护扇区。
+
+0.2.0 的 HostApduService 只实现自有测试卡，使用 category=other。服务绑定由 BIND_NFC_SERVICE 保护，该声明是要求调用者拥有系统权限，未向本应用授予此权限。服务默认禁用，用户只在前台实验室手动启用本应用组件。退出、后台或两分钟超时清除内存授权并禁用组件；崩溃重启即无授权，重新打开时再次禁用。没有更改持久 NFC 全局设置或默认钱包。详情见 HCE_TESTING.md。
 
 默认离线、无账户、无追踪 SDK、不记录卡片 UID 到日志。卡片信息仅存在进程内存和应用私有加密文件。UI 详情会显示 UID，系统截屏仍可包含它；共享前需自行遮挡。
 

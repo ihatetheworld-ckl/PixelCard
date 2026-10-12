@@ -39,3 +39,15 @@ NFC 服务验证：添加页前台 flags=143、mEnableReader=true、mTechMask=15
 ## 交付位置
 
 `D:\CodexWorkspace\PixelCard`：Git 仓库、源码、所需文档、验证记录和 `deliverables/PixelCard-0.1.0-debug.apk`。SHA-256 见 deliverables/SHA256SUMS.txt。开发工具缓存不进 Git，实际 SDK 路径由 local.properties 指定。
+
+## 0.2.0 · 用户要求前台手动使用
+
+新增独立 PixelCard 测试卡，HostApduService 默认禁用，前台手动开始才启用本包组件与进程内两分钟授权。停止、离开实验室或 onPause 清除许可、禁用服务；返回不自动开始。等待时仅本窗口保持亮屏。无 setPreferredService、钱包角色请求、支付 AID、特殊权限或 OEM API 调用。
+
+协议只提供私有测试 SELECT 与 8 字节挑战回显，绝不读取/发送实体卡 UID 或凭证。错误命令与过期许可拒绝；新许可/链路断开要求重新选择。实体卡详情明确显示尚不能模拟。
+
+编译 `assembleDebug testDebugUnitTest lintDebug assembleDebugAndroidTest`：BUILD SUCCESSFUL，55 秒。31 项 JVM 单元测试通过（原有 17 + 协议 14）；Lint 0 错误、5 提示（4 依赖更新，1 API 31 属性在较低系统被忽略；前台许可与 onPause 仍约束低版本）。PC/SC 读卡脚本语法检查通过，未连接外部读卡器执行。
+
+0.2.0 已升级安装到 Pixel，原卡包保留；真实 Keystore 隔离回归 OK (1 test)。尚未验证 APDU 射频通信，不能宣称 UID / Classic / 校园门禁可用。
+
+实机观察开始后本应用服务只注册 category=other 的私有测试 AID；默认支付服务仍为 Google Pay。自动化生命周期脚本在处理异步注销时序后通过手动停止、重复开始、后台注销、返回不自动开始。早期锁屏中断和立即查询产生的未稳定状态没有被计为成功。用户无第二台自有读卡设备，射频通信仍待验。

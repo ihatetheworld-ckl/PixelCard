@@ -1,0 +1,13 @@
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+/data/local/tmp/pixelcard-hce-test.xml: 1 file pulled, 0 skipped. 0.3 MB/s (17088 bytes in 0.048s)
+/data/local/tmp/pixelcard-hce-test.xml: 1 file pulled, 0 skipped. 0.5 MB/s (17078 bytes in 0.032s)
+PASS: hce-manual-stop — test HCE unregistered
+/data/local/tmp/pixelcard-hce-test.xml: 1 file pulled, 0 skipped. 0.3 MB/s (17088 bytes in 0.063s)
+/data/local/tmp/pixelcard-hce-test.xml: 1 file pulled, 0 skipped. 0.4 MB/s (17078 bytes in 0.042s)
+/data/local/tmp/pixelcard-hce-test.xml: 1 file pulled, 0 skipped. 0.5 MB/s (17088 bytes in 0.030s)
+PASS: hce-background-stop — test HCE unregistered
+Warning: Activity not started, its current task has been brought to the front
+/data/local/tmp/pixelcard-hce-test.xml: 1 file pulled, 0 skipped. 0.3 MB/s (17078 bytes in 0.053s)
+PASS: return requires manual start
+/data/local/tmp/pixelcard-hce-test.xml: 1 file pulled, 0 skipped. 0.3 MB/s (17088 bytes in 0.052s)
+Timeout session started; verify unregistering after 120 seconds. No RF test performed.
