@@ -1,0 +1,158 @@
+{
+  "mode": "read-only: no NFC setters, emulation calls, raw NCI or Binder calls",
+  "model": "Pixel 9 Pro",
+  "api": 37,
+  "buildId": "CP3A.260905.009",
+  "writeSecureSettingsGranted": true,
+  "nfcEnabled": true,
+  "completeControllerBaselineAvailable": false,
+  "uidEmissionTested": false,
+  "candidateSignatures": [
+    "emulateNfcTechnologyATag(boolean,byte,byte,byte,[B,byte,[B):int"
+  ],
+  "reads": [
+    {
+      "probe": "getRfDiscoverConfigurations",
+      "ok": true,
+      "value": [
+        {
+          "getTechnologyMode": {
+            "probe": "getTechnologyMode",
+            "ok": true,
+            "value": 0
+          },
+          "getFrequency": {
+            "probe": "getFrequency",
+            "ok": true,
+            "value": 1
+          }
+        },
+        {
+          "getTechnologyMode": {
+            "probe": "getTechnologyMode",
+            "ok": true,
+            "value": 1
+          },
+          "getFrequency": {
+            "probe": "getFrequency",
+            "ok": true,
+            "value": 1
+          }
+        },
+        {
+          "getTechnologyMode": {
+            "probe": "getTechnologyMode",
+            "ok": true,
+            "value": 2
+          },
+          "getFrequency": {
+            "probe": "getFrequency",
+            "ok": true,
+            "value": 1
+          }
+        },
+        {
+          "getTechnologyMode": {
+            "probe": "getTechnologyMode",
+            "ok": true,
+            "value": -128
+          },
+          "getFrequency": {
+            "probe": "getFrequency",
+            "ok": true,
+            "value": 1
+          }
+        },
+        {
+          "getTechnologyMode": {
+            "probe": "getTechnologyMode",
+            "ok": true,
+            "value": -127
+          },
+          "getFrequency": {
+            "probe": "getFrequency",
+            "ok": true,
+            "value": 1
+          }
+        },
+        {
+          "getTechnologyMode": {
+            "probe": "getTechnologyMode",
+            "ok": true,
+            "value": -126
+          },
+          "getFrequency": {
+            "probe": "getFrequency",
+            "ok": true,
+            "value": 1
+          }
+        },
+        {
+          "getTechnologyMode": {
+            "probe": "getTechnologyMode",
+            "ok": true,
+            "value": 6
+          },
+          "getFrequency": {
+            "probe": "getFrequency",
+            "ok": true,
+            "value": 1
+          }
+        },
+        {
+          "getTechnologyMode": {
+            "probe": "getTechnologyMode",
+            "ok": true,
+            "value": 119
+          },
+          "getFrequency": {
+            "probe": "getFrequency",
+            "ok": true,
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "probe": "getRoutingStatus",
+      "ok": true,
+      "value": {
+        "getDefaultRoute": {
+          "probe": "getDefaultRoute",
+          "ok": true,
+          "value": 0
+        },
+        "getDefaultIsoDepRoute": {
+          "probe": "getDefaultIsoDepRoute",
+          "ok": true,
+          "value": 0
+        },
+        "getDefaultOffHostRoute": {
+          "probe": "getDefaultOffHostRoute",
+          "ok": true,
+          "value": 1
+        },
+        "getDefaultFelicaRoute": {
+          "probe": "getDefaultFelicaRoute",
+          "ok": true,
+          "value": 1
+        }
+      }
+    },
+    {
+      "probe": "isAutoChangeEnabled",
+      "ok": true,
+      "value": true
+    },
+    {
+      "probe": "hasUserEnabledNfc",
+      "ok": true,
+      "value": true
+    },
+    {
+      "probe": "getNfcOemExtension",
+      "ok": true,
+      "value": "accessor available; not a UID emission test"
+    }
+  ]
+}

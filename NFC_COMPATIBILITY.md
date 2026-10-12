@@ -16,6 +16,8 @@
 
 **目前不能承诺。普通应用使用标准公开 HCE API 不能指定任意固定 UID。** Android 官方要求 HCE UID 按随机值处理，不应把 UID 当认证标识。对已连接的实际 Android 17 Pixel 只读复核后，发现 OEM 的 `emulateNfcTechnologyATag` 候选方法含 nfcid1 参数，实际服务要求 WRITE_SECURE_SETTINGS。尚未调用，公开受支持的接口契约、完整恢复和外部射频结果均未验证；不能据此宣称成功，也不能泛化为所有免 Root 场景绝不可能。详见 [本机复核报告](CAMPUS_EMULATION_RESEARCH.md)。
 
+获批隔离实验包的临时权限诊断已完成：OEM 读取接口可访问，模拟方法签名可见，路由和 8 条 RF 发现配置已读；权限撤销后验证为未授予。完整 NFC-A 原监听参数仍未备份，模拟接口未调用，没有 UID 发射实测。见 [诊断结果](UID_DIAGNOSTIC_RESULTS.md)。
+
 AOSP 的 NfcOemExtension 存在部分带 feature flag 的扩展；控制器/路由相关方法有 WRITE_SECURE_SETTINGS 或系统权限条件。路由控制不等价于任意 UID 设置，源码中的符号不证明零售 Pixel 对普通应用开放支持。第一阶段代码不调用 OEM 扩展、反射或隐藏 API，也不申请这些权限。
 
 Emula 作者公开说明宣称 Android 15+ 可免 Root UID 模拟，并要求一次 ADB WRITE_SECURE_SETTINGS 授权；这只是作者声明，不是 Pixel 9 Pro Android 17 的可重复验证。未复制其专有代码，未假定实现可复用。后续需获取其明确 API 技术说明、硬件条件和恢复行为，不能只凭宣传授予权限。

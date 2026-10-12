@@ -41,3 +41,9 @@ JDK 17（推荐维护版本）、Android SDK Platform 36、Build Tools 36.0.0；
 参阅 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)、[TEST_PLAN.md](TEST_PLAN.md)。第一阶段已在 Pixel 9 Pro / Android 17 验证 Classic 1K 元数据、保存重载及 Reader Mode 生命周期；0.2.0 已通过 31 项 JVM 测试、Lint 和实机 Keystore 回归。校园门禁、UID 发射、HCE 射频通信及 Google Wallet 交易未验证，不能据此声称“刷卡成功”。
 
 协议与权限结论见 [NFC_COMPATIBILITY.md](NFC_COMPATIBILITY.md)；安全边界见 [SECURITY.md](SECURITY.md)；后续见 [ROADMAP.md](ROADMAP.md)。
+
+## 隔离只读诊断包
+
+`uidlab` 是独立应用 dev.pixelcard.uidlab，与正常卡包隔离。用户批准后已完成短时 WRITE_SECURE_SETTINGS 诊断并撤销权限；没有修改 NFC 配置或调用 UID 模拟。诊断 APK：deliverables/PixelCard-UIDLab-0.1.1-debug.apk，不是校园卡模拟 APK。结果见 [UID_DIAGNOSTIC_RESULTS.md](UID_DIAGNOSTIC_RESULTS.md)。单独构建：`gradlew.bat :uidlab:assembleDebug :uidlab:testDebugUnitTest :uidlab:lintDebug`。
+
+当前按用户要求只做本地开发，不连接 Pixel、不运行 ADB 或实机测试。常规 Gradle 编译与 JVM 单元测试不会安装应用、授予权限或访问设备。`RunUidReadOnlyDiagnostics.ps1` 是此前诊断记录的复现脚本，当前不得运行；恢复设备测试须由用户重新明确要求。

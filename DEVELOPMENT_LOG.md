@@ -59,3 +59,15 @@ NFC 服务验证：添加页前台 flags=143、mEnableReader=true、mTechMask=15
 用户要求继续开发校园卡模拟。只读审查实际 Android 17 NFC 框架，发现 emulateNfcTechnologyATag / nfcid1 候选；实际服务要求 WRITE_SECURE_SETTINGS，会改变控制器参数，不属于普通 HCE。没有授予权限或调用接口。读取到的 AOSP main OEM 类为 SystemApi，当前公共 SDK/文档契约及完整恢复未证实；API 37 下载包本次未找到，未伪装验证完成。
 
 新增 CAMPUS_EMULATION_RESEARCH.md 与 UID_EXPERIMENT_PLAN.md，明确限定初始诊断权限申请，不授权控制器写入，并记录撤销和恢复条件。现有代码未变，构建/Lint 12 秒通过，主要检查使用缓存；未发布假校园卡模拟 APK。下一步依最初要求等待用户明确批准第三阶段特权诊断。
+
+## 获批第三阶段只读诊断
+
+用户批准独立包特权诊断，明确暂不修改 NFC 配置。新增 uidlab 模块（dev.pixelcard.uidlab / 0.1.1-diagnostics）、严格只读反射白名单、4 项安全测试和独立仪器测试。修正界面变量命名编译错误；仅对已批准的特殊权限 Manifest 元素标注 ProtectedPermissions 预期 Lint 例外，无全局错误忽略。最终构建 35 秒成功，Lint 0 错误/5 硬编码文本提示。
+
+最终 APK 在授权前、临时 WSS 后、撤销后运行同一 ProbeTest，三次 OK (1 test)。受保护的 OEM 读取接口成功，读取 8 项 RF 技术/频率参数和 4 项默认路由；候选模拟方法仅做签名查询，未调用。最终权限序列 false/true/false。NFC、安全 NFC、Observe Mode、技术掩码、Reader Mode、默认支付服务与基线相同，未做支付交易。
+
+完整原 NFC-A 监听参数没有备份，真实恢复/UID 发射仍不能开始。测试包卸载；诊断包保留，已无特殊权限；正常 PixelCard 卡包不变。新增交付 APK、UID_DIAGNOSTIC_RESULTS.md 和脱敏三阶段报告。未执行配置写入、原始 NCI、反射模拟、校园认证或余额操作。
+
+用户最后调整为仅进行项目开发，不连接 Pixel 测试。收到调整时临时权限已经撤销、隔离测试包已清理。之后未执行 ADB，仅整理项目并运行本地构建/单元测试。后续设备实验需用户重新明确要求，控制器写入仍未授权。
+
+调整后在电脑重新执行 :app:testDebugUnitTest 与 :uidlab:testDebugUnitTest --rerun-tasks，48 项任务实际执行、26 秒通过。普通模块 31 项、诊断模块 4 项，总计 35 项 JVM 测试全部通过；没有连接设备。记录见 validation/local-regression。

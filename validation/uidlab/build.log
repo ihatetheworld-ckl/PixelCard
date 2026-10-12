@@ -1,0 +1,115 @@
+[proxy-auto] checking...
+[proxy-auto] port...
+[proxy-auto] port=open
+[proxy-auto] probe 10808...
+[proxy-auto] via10808=204
+Proxy ON
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=D:\CodexWorkspace\PixelCard\.tmp -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=10808 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=10808
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :uidlab:preBuild UP-TO-DATE
+> Task :uidlab:preDebugBuild UP-TO-DATE
+> Task :uidlab:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :uidlab:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :uidlab:checkDebugAarMetadata UP-TO-DATE
+> Task :uidlab:processDebugNavigationResources UP-TO-DATE
+> Task :uidlab:compileDebugNavigationResources UP-TO-DATE
+> Task :uidlab:generateDebugResValues UP-TO-DATE
+> Task :uidlab:mapDebugSourceSetPaths UP-TO-DATE
+> Task :uidlab:generateDebugResources UP-TO-DATE
+> Task :uidlab:mergeDebugResources UP-TO-DATE
+> Task :uidlab:packageDebugResources UP-TO-DATE
+> Task :uidlab:parseDebugLocalResources UP-TO-DATE
+> Task :uidlab:createDebugCompatibleScreenManifests
+> Task :uidlab:extractDeepLinksDebug UP-TO-DATE
+> Task :uidlab:processDebugMainManifest
+> Task :uidlab:processDebugManifest
+> Task :uidlab:javaPreCompileDebug UP-TO-DATE
+> Task :uidlab:mergeDebugShaders UP-TO-DATE
+> Task :uidlab:compileDebugShaders NO-SOURCE
+> Task :uidlab:generateDebugAssets UP-TO-DATE
+> Task :uidlab:mergeDebugAssets UP-TO-DATE
+> Task :uidlab:processDebugManifestForPackage
+> Task :uidlab:compressDebugAssets UP-TO-DATE
+> Task :uidlab:desugarDebugFileDependencies UP-TO-DATE
+> Task :uidlab:checkDebugDuplicateClasses UP-TO-DATE
+> Task :uidlab:mergeExtDexDebug UP-TO-DATE
+> Task :uidlab:mergeLibDexDebug UP-TO-DATE
+> Task :uidlab:mergeDebugJniLibFolders UP-TO-DATE
+> Task :uidlab:mergeDebugNativeLibs NO-SOURCE
+> Task :uidlab:stripDebugDebugSymbols NO-SOURCE
+> Task :uidlab:validateSigningDebug UP-TO-DATE
+> Task :uidlab:writeDebugAppMetadata UP-TO-DATE
+> Task :uidlab:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :uidlab:preDebugUnitTestBuild UP-TO-DATE
+> Task :uidlab:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :uidlab:preDebugAndroidTestBuild SKIPPED
+> Task :uidlab:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :uidlab:extractProguardFiles UP-TO-DATE
+> Task :uidlab:checkDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :uidlab:processDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :uidlab:compileDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :uidlab:mapDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :uidlab:generateDebugAndroidTestResources UP-TO-DATE
+> Task :uidlab:mergeDebugAndroidTestResources UP-TO-DATE
+> Task :uidlab:processDebugAndroidTestManifest UP-TO-DATE
+> Task :uidlab:processDebugAndroidTestResources UP-TO-DATE
+> Task :uidlab:javaPreCompileDebugAndroidTest UP-TO-DATE
+> Task :uidlab:mergeDebugAndroidTestShaders UP-TO-DATE
+> Task :uidlab:compileDebugAndroidTestShaders NO-SOURCE
+> Task :uidlab:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :uidlab:mergeDebugAndroidTestAssets UP-TO-DATE
+> Task :uidlab:compressDebugAndroidTestAssets UP-TO-DATE
+> Task :uidlab:desugarDebugAndroidTestFileDependencies UP-TO-DATE
+> Task :uidlab:checkDebugAndroidTestDuplicateClasses UP-TO-DATE
+> Task :uidlab:mergeExtDexDebugAndroidTest UP-TO-DATE
+> Task :uidlab:mergeLibDexDebugAndroidTest UP-TO-DATE
+> Task :uidlab:mergeDebugAndroidTestJniLibFolders UP-TO-DATE
+> Task :uidlab:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :uidlab:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :uidlab:validateSigningDebugAndroidTest UP-TO-DATE
+> Task :uidlab:writeDebugAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :uidlab:processDebugResources
+> Task :uidlab:compileDebugKotlin
+> Task :uidlab:compileDebugJavaWithJavac NO-SOURCE
+> Task :uidlab:dexBuilderDebug
+> Task :uidlab:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :uidlab:processDebugJavaRes UP-TO-DATE
+> Task :uidlab:mergeDebugJavaResource UP-TO-DATE
+> Task :uidlab:bundleDebugClassesToCompileJar
+> Task :uidlab:bundleDebugClassesToRuntimeJar
+> Task :uidlab:generateDebugLintReportModel
+> Task :uidlab:mergeProjectDexDebug
+> Task :uidlab:generateDebugAndroidTestLintModel
+> Task :uidlab:generateDebugUnitTestLintModel
+> Task :uidlab:compileDebugAndroidTestKotlin UP-TO-DATE
+> Task :uidlab:compileDebugAndroidTestJavaWithJavac NO-SOURCE
+> Task :uidlab:dexBuilderDebugAndroidTest UP-TO-DATE
+> Task :uidlab:mergeDebugAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :uidlab:processDebugAndroidTestJavaRes UP-TO-DATE
+> Task :uidlab:mergeDebugAndroidTestJavaResource UP-TO-DATE
+> Task :uidlab:mergeProjectDexDebugAndroidTest UP-TO-DATE
+> Task :uidlab:packageDebugAndroidTest UP-TO-DATE
+> Task :uidlab:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE
+> Task :uidlab:assembleDebugAndroidTest UP-TO-DATE
+> Task :uidlab:packageDebug
+> Task :uidlab:createDebugApkListingFileRedirect
+> Task :uidlab:assembleDebug
+> Task :uidlab:compileDebugUnitTestKotlin
+> Task :uidlab:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :uidlab:processDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :uidlab:testDebugUnitTest
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=D:\CodexWorkspace\PixelCard\.tmp -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=10808 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=10808
+
+> Task :uidlab:lintAnalyzeDebugAndroidTest
+> Task :uidlab:lintAnalyzeDebugUnitTest
+> Task :uidlab:lintAnalyzeDebug
+
+> Task :uidlab:lintReportDebug
+Wrote HTML report to file:///C:/Users/bangbangckl/Documents/Codex/2026-10-12/d-codexworkspace-pixelcard-android-nfc-kotlin/uidlab/build/reports/lint-results-debug.html
+
+> Task :uidlab:lintDebug
+
+BUILD SUCCESSFUL in 35s
+78 actionable tasks: 22 executed, 56 up-to-date

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.pixelcard.TestApduProtocolTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-10-12T12:44:14.007Z" hostname="COMPUTER-CKL952" time="0.006">
+  <properties/>
+  <testcase name="newLeaseRequiresNewSelection" classname="dev.pixelcard.TestApduProtocolTest" time="0.002"/>
+  <testcase name="requiresSelection" classname="dev.pixelcard.TestApduProtocolTest" time="0.0"/>
+  <testcase name="rejectsOtherInstruction" classname="dev.pixelcard.TestApduProtocolTest" time="0.0"/>
+  <testcase name="deactivationRequiresSelection" classname="dev.pixelcard.TestApduProtocolTest" time="0.0"/>
+  <testcase name="selectThenChallenge" classname="dev.pixelcard.TestApduProtocolTest" time="0.001"/>
+  <testcase name="expiresAtDeadline" classname="dev.pixelcard.TestApduProtocolTest" time="0.0"/>
+  <testcase name="rejectsTruncatedCommand" classname="dev.pixelcard.TestApduProtocolTest" time="0.0"/>
+  <testcase name="rejectsWrongLength" classname="dev.pixelcard.TestApduProtocolTest" time="0.0"/>
+  <testcase name="rejectsOtherClass" classname="dev.pixelcard.TestApduProtocolTest" time="0.0"/>
+  <testcase name="stopRejectsAll" classname="dev.pixelcard.TestApduProtocolTest" time="0.0"/>
+  <testcase name="rejectsParameters" classname="dev.pixelcard.TestApduProtocolTest" time="0.0"/>
+  <testcase name="inactiveRejectsSelect" classname="dev.pixelcard.TestApduProtocolTest" time="0.0"/>
+  <testcase name="rejectsWrongAidAndClearsSelection" classname="dev.pixelcard.TestApduProtocolTest" time="0.001"/>
+  <testcase name="selectWithLe" classname="dev.pixelcard.TestApduProtocolTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -2,6 +2,8 @@
 
 本次仅进行只读系统查询、本机静态接口审查与公开资料研究。未授予特殊权限、未调用模拟接口、未改 NFC 配置、未访问校园终端。现有应用仍为 0.2.0 测试 HCE，不是校园卡模拟器。
 
+以上是授权前的静态审查记录。后续用户已明确批准隔离特权只读诊断，临时授予权限并已撤销；未改 NFC 配置。新增实机结果见 [UID_DIAGNOSTIC_RESULTS.md](UID_DIAGNOSTIC_RESULTS.md)。
+
 ## 新发现：实际设备存在 NFC-A 模拟候选接口
 
 用户 Pixel 9 Pro / Android 17 / API 37 / CP3A.260905.009 的 `/apex/com.android.nfcservices/javalib/framework-nfc.jar` 包含：

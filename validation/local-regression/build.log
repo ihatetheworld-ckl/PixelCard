@@ -1,0 +1,77 @@
+[proxy-auto] checking...
+[proxy-auto] port...
+[proxy-auto] port=open
+[proxy-auto] probe 10808...
+[proxy-auto] via10808=204
+Proxy ON
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=D:\CodexWorkspace\PixelCard\.tmp -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=10808 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=10808
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:checkDebugAarMetadata
+> Task :app:processDebugNavigationResources
+> Task :app:generateDebugResValues
+> Task :app:compileDebugNavigationResources
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:mergeDebugResources
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :uidlab:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :uidlab:preBuild UP-TO-DATE
+> Task :uidlab:preDebugBuild UP-TO-DATE
+> Task :app:javaPreCompileDebug
+> Task :app:javaPreCompileDebugUnitTest
+> Task :uidlab:checkDebugAarMetadata
+> Task :uidlab:processDebugNavigationResources
+> Task :uidlab:compileDebugNavigationResources
+> Task :uidlab:generateDebugResValues
+> Task :uidlab:mapDebugSourceSetPaths
+> Task :uidlab:generateDebugResources
+> Task :uidlab:mergeDebugResources
+> Task :uidlab:packageDebugResources
+> Task :uidlab:createDebugCompatibleScreenManifests
+> Task :uidlab:parseDebugLocalResources
+> Task :uidlab:extractDeepLinksDebug
+> Task :uidlab:processDebugMainManifest
+> Task :uidlab:processDebugManifest
+> Task :uidlab:preDebugUnitTestBuild UP-TO-DATE
+> Task :uidlab:javaPreCompileDebug
+> Task :uidlab:javaPreCompileDebugUnitTest
+> Task :uidlab:processDebugManifestForPackage
+> Task :app:processDebugManifestForPackage
+> Task :uidlab:processDebugResources
+> Task :app:processDebugResources
+> Task :uidlab:compileDebugKotlin
+> Task :uidlab:compileDebugJavaWithJavac NO-SOURCE
+> Task :uidlab:bundleDebugClassesToRuntimeJar
+> Task :uidlab:bundleDebugClassesToCompileJar
+> Task :uidlab:processDebugJavaRes
+> Task :app:compileDebugKotlin
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:processDebugJavaRes
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :uidlab:compileDebugUnitTestKotlin
+> Task :uidlab:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :uidlab:processDebugUnitTestJavaRes
+
+> Task :uidlab:testDebugUnitTest
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=D:\CodexWorkspace\PixelCard\.tmp -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=10808 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=10808
+
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+
+> Task :app:testDebugUnitTest
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=D:\CodexWorkspace\PixelCard\.tmp -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=10808 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=10808
+
+BUILD SUCCESSFUL in 26s
+48 actionable tasks: 48 executed

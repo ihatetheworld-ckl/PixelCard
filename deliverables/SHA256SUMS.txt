@@ -1,2 +1,3 @@
 8f71d91536fa8139e654a6fc7c87aaac01b8a092dbf8a2e8ac1b01f3c446a02f  PixelCard-0.1.0-debug.apk
 37a7dcebdc495805d140cb02ae75dffd8391531ad528980f10f406e86a2ca716  PixelCard-0.2.0-debug.apk
+829fea190293327e999c97d3b0feec380c4cff70b7c1630b21e39c522a9012d4  PixelCard-UIDLab-0.1.1-debug.apk

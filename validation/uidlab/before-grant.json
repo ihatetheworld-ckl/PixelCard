@@ -1,0 +1,40 @@
+{
+  "mode": "read-only: no NFC setters, emulation calls, raw NCI or Binder calls",
+  "model": "Pixel 9 Pro",
+  "api": 37,
+  "buildId": "CP3A.260905.009",
+  "writeSecureSettingsGranted": false,
+  "nfcEnabled": true,
+  "completeControllerBaselineAvailable": false,
+  "uidEmissionTested": false,
+  "candidateSignatures": [
+    "emulateNfcTechnologyATag(boolean,byte,byte,byte,[B,byte,[B):int"
+  ],
+  "reads": [
+    {
+      "probe": "getRfDiscoverConfigurations",
+      "ok": false,
+      "error": "IllegalStateException"
+    },
+    {
+      "probe": "getRoutingStatus",
+      "ok": false,
+      "error": "IllegalStateException"
+    },
+    {
+      "probe": "isAutoChangeEnabled",
+      "ok": false,
+      "error": "IllegalStateException"
+    },
+    {
+      "probe": "hasUserEnabledNfc",
+      "ok": false,
+      "error": "IllegalStateException"
+    },
+    {
+      "probe": "getNfcOemExtension",
+      "ok": true,
+      "value": "accessor available; not a UID emission test"
+    }
+  ]
+}

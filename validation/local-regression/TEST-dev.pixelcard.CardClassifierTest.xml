@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.pixelcard.CardClassifierTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-12T12:44:13.977Z" hostname="COMPUTER-CKL952" time="0.023">
+  <properties/>
+  <testcase name="isoDepDoesNotImplyClassic" classname="dev.pixelcard.CardClassifierTest" time="0.006"/>
+  <testcase name="sakWithoutNfcAIsNotClassic" classname="dev.pixelcard.CardClassifierTest" time="0.0"/>
+  <testcase name="sakHeuristicIsNotConfirmation" classname="dev.pixelcard.CardClassifierTest" time="0.006"/>
+  <testcase name="unsignedUidKeepsZerosAndOrder" classname="dev.pixelcard.CardClassifierTest" time="0.011"/>
+  <testcase name="confirmsClassicOnlyWhenTechnologyReported" classname="dev.pixelcard.CardClassifierTest" time="0.0"/>
+  <testcase name="allRequiredStatusesPresent" classname="dev.pixelcard.CardClassifierTest" time="0.0"/>
+  <testcase name="unknownDoesNotInventCapacity" classname="dev.pixelcard.CardClassifierTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
